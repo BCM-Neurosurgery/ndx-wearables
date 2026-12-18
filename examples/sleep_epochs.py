@@ -8,7 +8,7 @@ import pandas as pd
 from datetime import datetime
 from pynwb import NWBFile, NWBHDF5IO
 from hdmf.common.table import VectorData
-from ndx_events import DurationVectorData
+from pynwb.event import DurationVectorData
 from pynwb.file import ProcessingModule
 from ndx_wearables import WearableDevice, WearableEvents
 
@@ -25,7 +25,7 @@ def main():
     # 2) Add a device and processing module
     device = WearableDevice(
         name="wearable_device",
-        manufacturer="ExampleCo",
+        model=nwbfile.create_device_model(name="ExampleCo wearable", manufacturer="ExampleCo"),
         description="Example wearable",
         location="wrist"
     )

@@ -6,7 +6,7 @@ from pynwb import NWBFile, NWBHDF5IO
 import pandas as pd
 from pynwb.file import ProcessingModule
 from hdmf.common.table import VectorData
-from ndx_events import DurationVectorData
+from pynwb.event import DurationVectorData
 from ndx_wearables import WearableDevice, WearableTimeSeries, WearableEnumSeries, WearableEvents, PhysiologicalMeasure
 from ndx_wearables.categorical_enums import build_sleep_phase_meanings
 from pynwb.file import Subject
@@ -30,14 +30,14 @@ def main():
     #Two example devices
     deviceRing = WearableDevice(
         name="ExampleRing",
-        manufacturer="Examplon LLC",
+        model=nwb.create_device_model(name="Examplon LLC ring", manufacturer="Examplon LLC"),
         description="Example device to demonstrate how data is stored by NDX-Wearables",
         location='Right ring finger'
     )
     nwb.add_device(deviceRing)
     deviceWatch = WearableDevice(
         name="ExampleWatch",
-        manufacturer="Test Industries Inc",
+        model=nwb.create_device_model(name="Test Industries Inc watch", manufacturer="Test Industries Inc"),
         description="Example device to demonstrate how data is stored by NDX-Wearables",
         location='Left wrist'
     )

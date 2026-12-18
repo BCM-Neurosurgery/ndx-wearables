@@ -2,15 +2,14 @@
 import numpy as np
 from datetime import datetime
 import pytz
-from pynwb import NWBHDF5IO
+from pynwb import NWBFile, NWBHDF5IO
 from pynwb.file import ProcessingModule
 from pathlib import Path
-from ndx_events import NdxEventsNWBFile
 
 from ndx_wearables import WearableDevice, WearableTimeSeries, WearableEvents, PhysiologicalMeasure
 
 
-nwbfile = NdxEventsNWBFile(
+nwbfile = NWBFile(
     session_description="Example wearables study session",
     identifier='TEST_WEARABLES',
     session_start_time=datetime.now(pytz.timezone('America/Chicago')),
@@ -32,7 +31,8 @@ modality = PhysiologicalMeasure(
 )
 
 # create wearables device
-device = WearableDevice(name="TestDevice", description="test", location="arm", manufacturer="test")
+device = WearableDevice(name="TestDevice", description="test", location="arm",
+                        model=nwbfile.create_device_model(name="test wearable", manufacturer="test"))
 nwbfile.add_device(device)
 
 # Build out a meanings table to use in the events file
@@ -53,7 +53,8 @@ wearables.add([modality])
 added_ts = modality.add_wearable_time_series(ts)
 
 # create second wearables device
-device = WearableDevice(name="TestDevice2", description="second_test", location="leg", manufacturer="test2")
+device = WearableDevice(name="TestDevice2", description="second_test", location="leg",
+                        model=nwbfile.create_device_model(name="test2 wearable", manufacturer="test2"))
 nwbfile.add_device(device)
 
 # generate fake wearables data

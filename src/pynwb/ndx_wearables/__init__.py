@@ -1,16 +1,7 @@
 import os
 from pynwb import load_namespaces, get_class, available_namespaces
 
-try:
-    from importlib.resources import files
-except ImportError:
-    # TODO: Remove when python 3.9 becomes the new minimum
-    from importlib_resources import files
-
-# Load the spec for NDX-Events first
-import ndx_events
-__events_spec = ndx_events.__spec_path
-events_ns = load_namespaces(str(__events_spec))
+from importlib.resources import files
 
 # Get path to the namespace.yaml file with the expected location when installed not in editable mode
 __location_of_this_file = files(__name__)

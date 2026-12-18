@@ -4,7 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ndx-wearables"
-version = "0.2.1"
+version = "0.2.2"
+
 authors = [
     { name="Tomek Fraczek", email="tomek.fraczek@bcm.edu" },
     { name="Nicole Guittari", email="nicole.guittari@jhuapl.edu" },
@@ -14,13 +15,11 @@ authors = [
 ]
 description = "Store data from human wearables"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 license = {text = "BSD-3"}
 classifiers = [
     # TODO: add classifiers before release
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -36,10 +35,26 @@ keywords = [
     'ndx-extension',
 ]
 dependencies = [
-    "pynwb>=2.8.0",
-    "hdmf>=3.14.1",
+    "pynwb>=4.2.0",
+    "hdmf>=6.2.0",
     "pandas",
-    "ndx-events>=0.4.0"
+]
+
+[project.optional-dependencies]
+# Needed only for tests, examples, code style and docs, not to use the extension.
+# Mirrors requirements-dev.txt (which pins exact versions for CI); pynwb/hdmf are core dependencies above.
+dev = [
+    "black",
+    "codespell",
+    "coverage",
+    "hdmf-docutils",
+    "pre-commit",
+    "pytest",
+    "pytest-cov",
+    "pytest-subtests",
+    "python-dateutil",
+    "pytz",
+    "ruff",
 ]
 
  [project.urls]

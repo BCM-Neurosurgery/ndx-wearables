@@ -18,7 +18,7 @@ def main():
     # 2) Add device and processing module
     device = WearableDevice(
         name="wearable_device",
-        manufacturer="ExampleCo",
+        model=nwbfile.create_device_model(name="ExampleCo wearable", manufacturer="ExampleCo"),
         description="Example wearable",
         location="wrist"
     )
