@@ -21,4 +21,6 @@ namespaces:
   schema:
   - namespace: core
   - source: ndx-wearables.extensions.yaml
+
   version: 0.2.2
+
