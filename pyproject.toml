@@ -39,6 +39,23 @@ dependencies = [
     "pandas",
 ]
 
+[project.optional-dependencies]
+# Needed only for tests, examples, code style and docs, not to use the extension.
+# Mirrors requirements-dev.txt (which pins exact versions for CI); pynwb/hdmf are core dependencies above.
+dev = [
+    "black",
+    "codespell",
+    "coverage",
+    "hdmf-docutils",
+    "pre-commit",
+    "pytest",
+    "pytest-cov",
+    "pytest-subtests",
+    "python-dateutil",
+    "pytz",
+    "ruff",
+]
+
  [project.urls]
  "Homepage" = "https://github.com/BCM-Neurosurgery/ndx-wearables"
  "Bug Tracker" = "https://github.com/BCM-Neurosurgery/ndx-wearables/issues"

@@ -11,4 +11,5 @@ pytest==8.2.2
 pytest-cov==5.0.0
 pytest-subtests==0.12.1
 python-dateutil==2.8.2
+pytz==2026.6
 ruff==0.4.10
