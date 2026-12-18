@@ -3,9 +3,8 @@ import copy
 from pynwb import register_class, get_class
 from pynwb.device import Device
 from pynwb.base import TimeSeries
+from pynwb.event import EventsTable
 from hdmf.utils import docval, popargs, get_docval, getargs  # <-- added getargs
-import numpy as np
-from enum import Enum
 from hdmf.common import DynamicTable
 
 from ndx_wearables.categorical_enums import ENUM_MAP
