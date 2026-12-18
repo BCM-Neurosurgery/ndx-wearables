@@ -57,6 +57,22 @@ device = WearableDevice(name="wearable_device", description="Example wearable", 
 nwbfile.add_device(device)
 ```
 
+### Events
+
+`WearableEvents` extends the core NWB `EventsTable` (one row per event), so it inherits its features:
+`source_description` (where the events came from), the optional `duration` (seconds; `NaN` if unknown) and
+`annotation` (free text) columns, and the `add_event` method:
+
+```python
+events = WearableEvents(
+    name="workouts", description="Workouts detected by the watch", source_description="Device-detected workouts",
+    wearable_device=device, algorithm="vendor_v1",
+    columns=[VectorData(name="workout_type", description="Type of workout")],
+)
+events.add_event(timestamp=10.0, duration=1800.0, annotation="morning run", workout_type="run")
+events.add_event(timestamp=7200.0, duration=float("nan"), annotation="length unknown", workout_type="walk")
+```
+
 ## Arguments for ndx-wearables Classes
 
 | Class Name             | Required Arguments                                                     | Optional Arguments                            |
@@ -75,8 +91,9 @@ nwbfile.add_device(device)
 - `WearableEnumSeries.meanings`: a `DynamicTable` describing each label. The constructor accepts `None`, but the
   file then fails validation. The table must also be added to the file, e.g. to the same processing module
   (see `ndx_wearables.categorical_enums` for pre-built tables).
-- `WearableEvents`: one row per event, added with `add_row(timestamp=..., ...)`; an optional `duration` column and
-  custom columns are supported, as in the core NWB `EventsTable`.
+- `WearableEvents`: one row per event, added with `add_event(timestamp=..., ...)` (or `add_row`). `timestamp` is
+  required (seconds from session start). If the optional `duration` or `annotation` column, or a custom column, is
+  used, every row needs a value. Values in a column can be documented with `meanings_tables=`.
 - `PhysiologicalMeasure`: add series/events with `add_wearable_time_series`, `add_wearable_enum_series` and
   `add_wearable_events`.
 - `WearableDevice`: `manufacturer`, `model_number` and `model_name` are still accepted but deprecated in pynwb;
