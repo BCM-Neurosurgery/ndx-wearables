@@ -70,7 +70,7 @@ class WearableDevice(Device):
     '''
     - name
     - description
-    - manufacturer
+    - model (DeviceModel holding the manufacturer)
     - location (on body)
     '''
     __nwbfields__ = ("location",)

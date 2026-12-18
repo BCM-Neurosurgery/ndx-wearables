@@ -30,14 +30,14 @@ def main():
     #Two example devices
     deviceRing = WearableDevice(
         name="ExampleRing",
-        manufacturer="Examplon LLC",
+        model=nwb.create_device_model(name="Examplon LLC ring", manufacturer="Examplon LLC"),
         description="Example device to demonstrate how data is stored by NDX-Wearables",
         location='Right ring finger'
     )
     nwb.add_device(deviceRing)
     deviceWatch = WearableDevice(
         name="ExampleWatch",
-        manufacturer="Test Industries Inc",
+        model=nwb.create_device_model(name="Test Industries Inc watch", manufacturer="Test Industries Inc"),
         description="Example device to demonstrate how data is stored by NDX-Wearables",
         location='Left wrist'
     )

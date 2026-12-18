@@ -27,7 +27,8 @@ def make_wearables_nwbfile(identifier=None):
 
 def add_wearables_device(nwbfile):
     # create wearables device
-    device = WearableDevice(name="test_wearable_device", description="test", location="arm", manufacturer="test")
+    device = WearableDevice(name="test_wearable_device", description="test", location="arm",
+                            model=nwbfile.create_device_model(name="test wearable", manufacturer="test"))
     nwbfile.add_device(device)
 
     return nwbfile, device

@@ -11,7 +11,7 @@ def main():
 
     device = WearableDevice(
         name="wearable_device",
-        manufacturer="ExampleCo",
+        model=nwb.create_device_model(name="ExampleCo wearable", manufacturer="ExampleCo"),
         description="Example wearable",
         location="Wrist"
     )
