@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from hdmf.common.table import VectorData
-from ndx_events import NdxEventsNWBFile, MeaningsTable, CategoricalVectorData
+from hdmf.common.table import MeaningsTable
 from ndx_wearables import WearableDevice, WearableTimeSeries, WearableEvents, WearableEnumSeries, PhysiologicalMeasure
 from ndx_wearables.categorical_enums import build_sleep_phase_meanings
 
@@ -105,11 +105,10 @@ def add_wearable_timeseries(nwbfile, device):
 
 def add_wearable_events(nwbfile, device):
     # Build out a meanings table to use in the events file
-    test_meanings = MeaningsTable(name="test_meanings", description="test")
+    cat_column = VectorData(name='cat_column', description='test categories description')
+    test_meanings = MeaningsTable(target=cat_column, description="test")
     test_meanings.add_row(value='a', meaning="first value entered")
     test_meanings.add_row(value='b', meaning="second value entered")
-    cat_column = CategoricalVectorData(name='cat_column', description='test categories description',
-                                       meanings=test_meanings)
     text_column = VectorData(
         name='text_column',
         description='test columns description',

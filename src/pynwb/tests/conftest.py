@@ -3,14 +3,14 @@ import pytest
 from pathlib import Path
 from datetime import datetime
 from pynwb.file import ProcessingModule
-from ndx_events import NdxEventsNWBFile
+from pynwb import NWBFile
 from ndx_wearables import WearableDevice
 
 
 def make_wearables_nwbfile(identifier=None):
     now = datetime.now(pytz.timezone('America/Chicago'))
     identifier = identifier if identifier else 'TEST_WEARABLES_'+now.strftime("%H%M%S")
-    nwbfile = NdxEventsNWBFile(
+    nwbfile = NWBFile(
         session_description="Example wearables study session created at "+now.strftime("%H%M%S"),
         identifier=identifier,
         session_start_time=datetime.now(pytz.timezone('America/Chicago')),

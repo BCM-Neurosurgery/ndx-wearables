@@ -2,15 +2,14 @@
 import numpy as np
 from datetime import datetime
 import pytz
-from pynwb import NWBHDF5IO
+from pynwb import NWBFile, NWBHDF5IO
 from pynwb.file import ProcessingModule
 from pathlib import Path
-from ndx_events import NdxEventsNWBFile
 
 from ndx_wearables import WearableDevice, WearableTimeSeries, WearableEvents, PhysiologicalMeasure
 
 
-nwbfile = NdxEventsNWBFile(
+nwbfile = NWBFile(
     session_description="Example wearables study session",
     identifier='TEST_WEARABLES',
     session_start_time=datetime.now(pytz.timezone('America/Chicago')),

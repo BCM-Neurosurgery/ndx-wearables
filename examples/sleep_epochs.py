@@ -8,7 +8,7 @@ import pandas as pd
 from datetime import datetime
 from pynwb import NWBFile, NWBHDF5IO
 from hdmf.common.table import VectorData
-from ndx_events import DurationVectorData
+from pynwb.event import DurationVectorData
 from pynwb.file import ProcessingModule
 from ndx_wearables import WearableDevice, WearableEvents
 

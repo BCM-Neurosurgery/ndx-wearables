@@ -6,7 +6,7 @@ from pynwb import NWBFile, NWBHDF5IO
 import pandas as pd
 from pynwb.file import ProcessingModule
 from hdmf.common.table import VectorData
-from ndx_events import DurationVectorData
+from pynwb.event import DurationVectorData
 from ndx_wearables import WearableDevice, WearableTimeSeries, WearableEnumSeries, WearableEvents, PhysiologicalMeasure
 from ndx_wearables.categorical_enums import build_sleep_phase_meanings
 from pynwb.file import Subject
