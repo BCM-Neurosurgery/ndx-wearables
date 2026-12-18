@@ -5,6 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "ndx-wearables"
 version = "0.2.2"
+
 authors = [
     { name="Tomek Fraczek", email="tomek.fraczek@bcm.edu" },
     { name="Nicole Guittari", email="nicole.guittari@jhuapl.edu" },
