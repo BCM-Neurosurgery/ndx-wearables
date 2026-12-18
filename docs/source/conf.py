@@ -10,7 +10,7 @@ project = 'ndx-wearables'
 copyright = '2025, Tomek'
 author = 'Tomek'
 
-version = '0.1.0'
+version = '0.2.2'
 release = 'alpha'
 
 # -- General configuration ---------------------------------------------------
@@ -52,7 +52,6 @@ import textwrap  # noqa: E402
 intersphinx_mapping.update({
     'core': ('https://nwb-schema.readthedocs.io/en/latest/', None),
     'hdmf-common': ('https://hdmf-common-schema.readthedocs.io/en/latest/', None),
-    'ndx-events': ('https://github.com/rly/ndx-events?tab=readme-ov-file#readme', None),
 })
 
 # -- Generate sources from YAML---------------------------------------------------
