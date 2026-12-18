@@ -1,4 +1,3 @@
-from networkx.utils.misc import groups
 from pynwb.spec import NWBGroupSpec, NWBDatasetSpec, NWBNamespaceBuilder, NWBAttributeSpec, RefSpec, LinkSpec
 
 
@@ -27,7 +26,6 @@ def make_wearables_infrastructure():
         datasets=[
             NWBDatasetSpec(
                 name="data",
-                dtype="float64",
                 shape=((None, None)),
                 dims=(("measurement_duration", "data")),
                 doc="Data which was collected from sensor",
@@ -92,12 +90,12 @@ def make_wearables_infrastructure():
     enum_timeseries = NWBGroupSpec(
         neurodata_type_def="WearableEnumSeries",
         neurodata_type_inc="WearableTimeSeries",
-        doc="A wearable time series intended for storing enumerated string labels",
+        doc="A wearable time series intended for storing enumerated category labels",
         datasets=[
-            NWBDatasetSpec(   # Overwrite the default dataset to always require strings
+            NWBDatasetSpec(   # Override the parent's 2-D shape: labels are 1-D, one per timestamp
                 name="data",
-                dtype="text",
-                doc="String labels representing enumerated classes (e.g., 'walking', 'sitting')"
+                shape=(None,),
+                doc="Labels representing enumerated classes (e.g., 'walking', 'sitting')"
             )
         ],
         groups=[
